@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Campus Navigator — Emerson University Multan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Smart Campus Navigator Home">
+        <img src="images/entrance.jpg" alt="Emerson University Multan Entrance" class="brand-thumb" />
+        <div class="brand-text">
+          <span class="brand-title">Smart Campus Navigator</span>
+          <span class="brand-sub">Emerson University Multan</span>
+        </div>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#top" class="nav-link active">Home</a>
+        <a href="#navigator" class="nav-link">Campus Map &amp; Route</a>
+        <a href="#locations" class="nav-link">Departments &amp; Places</a>
+        <a href="#facilities" class="nav-link">Facilities</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-media">
+        <img src="images/main-building.jpg" alt="Main Building of Emerson University Multan" class="hero-img" />
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="container hero-content">
+        <p class="hero-eyebrow">Emerson University Multan • Campus Wayfinding Guide</p>
+        <h1>Navigate Emerson University Multan With Clarity</h1>
+        <p class="hero-lead">
+          Explore academic departments, halls, laboratories, classrooms, sports grounds, and student facilities across Emerson University Multan using structured campus records and Google Maps.
+        </p>
+        <div class="hero-actions">
+          <a href="#navigator" class="btn btn-primary">Open Campus Route Finder</a>
+          <a href="#locations" class="btn btn-secondary">Browse All Locations</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section overview-section" aria-label="Campus Overview">
+      <div class="container overview-grid">
+        <div class="overview-card">
+          <img src="images/entrance.jpg" alt="Emerson University Multan Main Entrance" class="overview-img" />
+          <div class="overview-body">
+            <h2>Campus Overview</h2>
+            <p>
+              Emerson University Multan brings together academic faculties, halls, laboratories, and essential student amenities across a tree-lined campus in Multan.
+            </p>
+          </div>
+        </div>
+        <div class="overview-stats">
+          <div class="stat-box">
+            <span class="stat-number" id="totalLocationsCount">19</span>
+            <span class="stat-label">Mapped Campus Locations</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number" id="totalFacilitiesCount">8</span>
+            <span class="stat-label">Student &amp; Academic Facilities</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number">19</span>
+            <span class="stat-label">Local Campus Photographs</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number">Google Maps</span>
+            <span class="stat-label">Integrated Location Lookup</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section navigator-section" id="navigator">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">Interactive Wayfinding</p>
+          <h2>Campus Route &amp; Google Maps View</h2>
+          <p class="section-subtitle">
+            Choose a starting point and destination on campus to view building details, walking guidance, and Google Maps location access.
+          </p>
+        </div>
+
+        <div class="navigator-layout">
+          <div class="route-panel">
+            <form id="routeForm" class="route-form">
+              <div class="form-group">
+                <label for="fromSelect">Starting Point</label>
+                <select id="fromSelect" name="fromSelect"></select>
+              </div>
+
+              <div class="form-group">
+                <label for="toSelect">Destination</label>
+                <select id="toSelect" name="toSelect"></select>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="showRouteBtn">Show Route Details</button>
+                <button type="button" class="btn btn-ghost" id="resetRouteBtn">Reset Selection</button>
+              </div>
+            </form>
+
+            <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
+              Select a starting point and destination, then click Show Route Details.
+            </div>
+
+            <div class="destination-card" id="destinationCard">
+              <img id="destImage" src="images/computer-science.jpg" alt="Selected campus destination" class="dest-img" />
+              <div class="dest-content">
+                <span class="badge" id="destCategory">Academic Departments</span>
+                <h3 id="destName">Department of Computer Science &amp; Technologies</h3>
+                <p class="dest-meta" id="destMeta">Computing &amp; IT Block • Ground &amp; First Floor</p>
+                <p class="dest-desc" id="destDesc">
+                  Dedicated department for computer science and information technology programs, programming instruction, and student project work.
+                </p>
+                <div class="route-box">
+                  <h4>Walking Guidance</h4>
+                  <p id="destWalkingGuide">
+                    Head toward the computing block along the inner campus path; classrooms and labs are organized across ground and upper levels.
+                  </p>
+                </div>
+                <a id="externalMapLink" href="https://www.google.com/maps/search/?api=1&query=Department+of+Computer+Science+Emerson+University+Multan" target="_blank" rel="noopener noreferrer" class="map-link">
+                  Open Destination in Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-panel">
+            <div class="map-header">
+              <div>
+                <h3>Google Maps — Emerson University Multan</h3>
+                <p id="mapCaptionText">Viewing: Emerson University Multan</p>
+              </div>
+              <a id="campusMapLink" href="https://www.google.com/maps/search/?api=1&query=Emerson+University+Multan" target="_blank" rel="noopener noreferrer" class="btn btn-small">
+                Open Full Map
+              </a>
+            </div>
+            <div class="map-frame-wrap">
+              <iframe
+                id="googleMapFrame"
+                title="Google Maps view for Emerson University Multan"
+                src="https://maps.google.com/maps?q=Emerson%20University%20Multan&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section locations-section" id="locations">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">Campus Directory</p>
+          <h2>Departments, Halls, Labs &amp; Grounds</h2>
+          <p class="section-subtitle">
+            Search by building or department name, filter by category, or select any card to load it into the route panel.
+          </p>
+        </div>
+
+        <div class="controls-bar">
+          <div class="search-box">
+            <label for="searchInput" class="sr-only">Search campus locations</label>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search departments, halls, labs, grounds, or facilities..."
+              autocomplete="off"
+            />
+            <button type="button" class="btn btn-ghost btn-small" id="clearSearchBtn">Clear</button>
+          </div>
+
+          <div class="filter-pills" id="categoryFilters" role="group" aria-label="Filter locations by category">
+            <button type="button" class="filter-btn active" data-category="All">All Locations</button>
+            <button type="button" class="filter-btn" data-category="Academic Departments">Academic Departments</button>
+            <button type="button" class="filter-btn" data-category="Laboratories &amp; Classrooms">Labs &amp; Classrooms</button>
+            <button type="button" class="filter-btn" data-category="Administration &amp; Halls">Administration &amp; Halls</button>
+            <button type="button" class="filter-btn" data-category="Student Facilities">Student Facilities</button>
+            <button type="button" class="filter-btn" data-category="Sports &amp; Grounds">Sports &amp; Grounds</button>
+            <button type="button" class="filter-btn" data-category="Academic Facilities">Academic Facilities</button>
+            <button type="button" class="filter-btn" data-category="Campus Landmarks">Campus Landmarks</button>
+          </div>
+        </div>
+
+        <div class="results-summary" id="resultsSummary">Showing all campus locations.</div>
+        <div class="cards-grid" id="locationsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section facilities-section" id="facilities">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">Campus Amenities</p>
+          <h2>University Facilities &amp; Learning Spaces</h2>
+          <p class="section-subtitle">
+            Key study, laboratory, classroom, dining, banking, medical, and printing spaces available across campus.
+          </p>
+        </div>
+        <div class="facilities-grid" id="facilitiesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-card">
+          <p class="section-tag">Project Overview</p>
+          <h2>About Smart Campus Navigator</h2>
+          <p>
+            Smart Campus Navigator is a student-developed campus directory and wayfinding web application for Emerson University Multan. It pairs structured location records (stored in <code>campus_data.json</code>) with local campus photography and Google Maps integration.
+          </p>
+          <p>
+            The project uses straightforward, readable HTML, CSS, JavaScript, and a lightweight C++ server option (<code>backend/navigator.cpp</code>) so every component is easy to run, host on GitHub Pages, and explain clearly.
+          </p>
+        </div>
+        <div class="about-media">
+          <img src="images/al-ghazali-hall.jpg" alt="Al-Ghazali Hall at Emerson University Multan" class="about-img" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Smart Campus Navigator</strong> — Emerson University Multan
+      </div>
+      <div class="footer-links">
+        <a href="#top">Home</a>
+        <a href="#navigator">Route Finder</a>
+        <a href="#locations">Locations</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#about">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
